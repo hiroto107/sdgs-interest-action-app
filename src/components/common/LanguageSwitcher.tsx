@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Locale } from '@/types';
+import { Locale } from '../../types';
 // import { useTranslation } from '@/lib/i18n';
 import { Globe, Check } from 'lucide-react';
 

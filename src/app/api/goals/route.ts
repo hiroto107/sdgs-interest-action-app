@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { Goal, ApiResponse } from '@/types';
+import { Goal, ApiResponse } from '../../../types';
 
 // バリデーションスキーマ
 const GoalCreateSchema = z.object({
@@ -9,7 +9,7 @@ const GoalCreateSchema = z.object({
   sdgTags: z.array(z.number().min(1).max(17)),
   cadence: z.enum(['daily', 'weekly']),
   targetPerWeek: z.number().min(1).optional(),
-  startAt: z.string().datetime(),
+  startAt: z.union([z.string(), z.date()]).transform((val) => new Date(val)),
   isActive: z.boolean().default(true),
 });
 
@@ -59,7 +59,10 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    console.log('Received goal creation request:', body);
+    
     const validatedData = GoalCreateSchema.parse(body);
+    console.log('Validated data:', validatedData);
 
     const newGoal: Goal = {
       id: `goal_${nextId++}`,
@@ -69,7 +72,7 @@ export async function POST(request: NextRequest) {
       sdgTags: validatedData.sdgTags,
       cadence: validatedData.cadence,
       targetPerWeek: validatedData.targetPerWeek,
-      startAt: new Date(validatedData.startAt),
+      startAt: validatedData.startAt, // 既にDateオブジェクトに変換済み
       isActive: validatedData.isActive,
       createdAt: new Date(),
       updatedAt: new Date(),

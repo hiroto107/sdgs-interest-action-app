@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Goal, Cadence, Locale } from '@/types';
-import { useTranslation } from '@/lib/i18n';
+import { Goal, Cadence, Locale } from '../../types';
+import { useTranslation } from '../../lib/i18n';
 import { X, Target } from 'lucide-react';
 
 interface GoalFormProps {
@@ -49,7 +49,7 @@ const GoalForm = React.memo(function GoalForm({
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    sdgTags: [],
+    sdgTags: [] as number[],
     cadence: 'daily' as Cadence,
     targetPerWeek: 1,
     startAt: new Date().toISOString().split('T')[0],
@@ -86,9 +86,7 @@ const GoalForm = React.memo(function GoalForm({
     if (onSaveDraft) {
       const draftData = {
         ...newFormData,
-        startAt: newFormData.startAt instanceof Date ? 
-          newFormData.startAt : 
-          new Date(newFormData.startAt)
+        startAt: new Date(newFormData.startAt)
       };
       onSaveDraft(draftData);
     }
@@ -112,9 +110,7 @@ const GoalForm = React.memo(function GoalForm({
     if (onSaveDraft) {
       const draftData = {
         ...newFormData,
-        startAt: newFormData.startAt instanceof Date ? 
-          newFormData.startAt : 
-          new Date(newFormData.startAt)
+        startAt: new Date(newFormData.startAt)
       };
       onSaveDraft(draftData);
     }

@@ -1,13 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Question, QuizSubmission, Locale, QuizResult } from '@/types';
-import { useTranslation } from '@/lib/i18n';
-import QuizContainer from '@/components/Quiz/QuizContainer';
-import LoadingSpinner from '@/components/common/LoadingSpinner';
-import GoalsList from '@/components/Goals/GoalsList';
-import LanguageSwitcher from '@/components/common/LanguageSwitcher';
-
+import { Question, QuizSubmission, Locale, QuizResult } from '../types';
+import { useTranslation } from '../lib/i18n';
+import QuizContainer from '../components/Quiz/QuizContainer';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import GoalsList from '../components/Goals/GoalsList';
+import LanguageSwitcher from '../components/common/LanguageSwitcher';
 export default function Page() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [locale, setLocale] = useState<Locale>('en');
@@ -15,6 +14,7 @@ export default function Page() {
   const [error, setError] = useState<string | null>(null);
   const [quizState, setQuizState] = useState<'welcome' | 'quiz' | 'results' | 'goals'>('welcome');
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
+  const [sessionId] = useState<string>(() => `session_${Date.now()}`);
   const { t } = useTranslation(locale);
 
   // 質問データを取得（初回のみ or locale変更時）
@@ -63,7 +63,7 @@ export default function Page() {
         },
         body: JSON.stringify({
           submissions,
-          sessionId: `session_${Date.now()}`,
+          sessionId,
         }),
       });
 
@@ -151,7 +151,7 @@ export default function Page() {
     return (
       <GoalsList
         locale={locale}
-        sessionId={`session_${Date.now()}`}
+        sessionId={sessionId}
         onLocaleChange={handleLocaleChange}
         onBackToQuiz={() => setQuizState('results')}
       />

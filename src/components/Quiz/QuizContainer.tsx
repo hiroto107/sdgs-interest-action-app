@@ -5,7 +5,7 @@ import { Question, QuizSubmission, Locale } from '@/types';
 import { useTranslation } from '@/lib/i18n';
 import QuizCard from './QuizCard';
 import LoadingSpinner from '../common/LoadingSpinner';
-import LanguageSwitcher from '../common/LanguageSwitcher';
+import LanguageSwitcher from '@/components/common/LanguageSwitcher';
 
 interface QuizContainerProps {
   questions: Question[];

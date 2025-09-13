@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Goal, Checkin, Locale } from '@/types';
-import { useTranslation } from '@/lib/i18n';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Goal, Checkin, Locale } from '../../types';
+import { useTranslation } from '../../lib/i18n';
 import { Plus, Edit, Trash2, Calendar, Target, CheckCircle, Circle } from 'lucide-react';
 import GoalForm from './GoalForm';
 import LanguageSwitcher from '../common/LanguageSwitcher';
@@ -75,12 +75,15 @@ export default function GoalsList({ locale, sessionId, onLocaleChange, onBackToQ
       });
 
       const data = await response.json();
+      console.log('API Response data:', data);
       
       if (data.success) {
         setGoals(prev => [...prev, data.data]);
         setShowGoalForm(false);
         setDraftGoal(null); // ドラフトをクリア
+        console.log('Goal created successfully:', data.data);
       } else {
+        console.error('API Error:', data.error);
         setError(data.error);
       }
     } catch (err) {
@@ -207,7 +210,7 @@ export default function GoalsList({ locale, sessionId, onLocaleChange, onBackToQ
 
   // 過去7日間の日付配列
   const getLast7Days = () => {
-    const days = [];
+    const days: string[] = [];
     for (let i = 6; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
@@ -386,7 +389,7 @@ export default function GoalsList({ locale, sessionId, onLocaleChange, onBackToQ
           onSave={handleCreateGoal}
           onCancel={handleCancelForm}
           onSaveDraft={handleSaveDraft}
-          initialGoal={draftGoal}
+          initialGoal={draftGoal || undefined}
         />
       )}
 
